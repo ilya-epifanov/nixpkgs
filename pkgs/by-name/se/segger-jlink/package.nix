@@ -55,7 +55,9 @@ let
     fetchurl {
       inherit url;
       inherit (platform) hash;
-      curlOpts = "--data accept_license_agreement=accepted";
+      # The download is a POST, and curl >= 8.23 refuses to resume uploads.
+      # `--continue-at 0` overrides fetchurl's `--continue-at -`.
+      curlOpts = "--data accept_license_agreement=accepted --continue-at 0";
     };
 
   qt4-bundled = callPackage ./qt4-bundled.nix { inherit src version; };
