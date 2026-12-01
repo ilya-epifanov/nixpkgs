@@ -1,7 +1,9 @@
 {
   lib,
   stdenv,
-  fetchurl,
+  runCommand,
+  curl,
+  cacert,
   callPackage,
   autoPatchelfHook,
   cpio,
@@ -52,11 +54,25 @@ let
         [1]: ${url}
         [2]: https://www.segger.com/purchase/licensing/
       '';
-    fetchurl {
-      inherit url;
-      inherit (platform) hash;
-      curlOpts = "--data accept_license_agreement=accepted";
-    };
+    # The download is a POST that accepts the license. fetchurl always passes
+    # `--continue-at -` last, and curl >= 8.23 refuses to resume an upload, so
+    # this fixed-output derivation calls curl without it.
+    runCommand (baseNameOf url)
+      {
+        nativeBuildInputs = [
+          curl
+          cacert
+        ];
+        outputHash = platform.hash;
+        outputHashMode = "flat";
+        impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+        preferLocalBuild = true;
+      }
+      ''
+        curl --fail --location --retry 3 --retry-all-errors \
+          --data accept_license_agreement=accepted \
+          --output "$out" ${lib.escapeShellArg url}
+      '';
 
   qt4-bundled = callPackage ./qt4-bundled.nix { inherit src version; };
 
