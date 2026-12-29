@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoPatches = [ ./update-egui.patch ];
 
-  cargoHash = "sha256-AcQasXO4F6XPz/JEwE/Unov3xogXT8vkioy+aNJf7sU=";
+  cargoHash = "sha256-cy0o6cEDAkNUUfow0Or1NGA30LFMGJccl4sz7lLqyhQ=";
 
   nativeBuildInputs = [
     cmake
