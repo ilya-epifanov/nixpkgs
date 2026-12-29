@@ -12,7 +12,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "streamdeck-ui";
+  pname = "streamdeck-linux-gui";
   version = "4.1.5";
   pyproject = true;
 
@@ -34,6 +34,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeBuildInputs = [
     copyDesktopItems
+    # upstream did not bump the version in pyproject.toml for the 4.1.5 tag
+    python3Packages.pyprojectVersionPatchHook
     qt6.wrapQtAppsHook
     wrapGAppsHook3
     udevCheckHook
